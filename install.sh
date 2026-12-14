@@ -27,7 +27,7 @@ link() {  # link <source> <target>
 }
 
 # retire skills from earlier versions of this setup
-for old in khanh-project-architecture; do
+for old in khanh-project-architecture git-workflow; do
   if [ -e "$DEST/skills/$old" ] || [ -L "$DEST/skills/$old" ]; then
     backup "$DEST/skills/$old"
   fi

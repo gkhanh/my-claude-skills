@@ -4,7 +4,7 @@
 
 | Tầng | File | Khi nào Claude đọc | Để gì vào |
 |---|---|---|---|
-| Global | `~/.claude/CLAUDE.md` | Luôn luôn, mọi repo | Mindset, luật không thương lượng. Ngắn (< 50 dòng) vì luôn tốn token |
+| Global | `~/.claude/CLAUDE.md` | Luôn luôn, mọi repo | Mindset, luật không thương lượng. Ngắn (~60 dòng) vì luôn tốn token |
 | Repo | `<repo>/CLAUDE.md` | Luôn luôn, trong repo đó | Lệnh build/test, luật domain (tiền, PII, model licence), scope commit |
 | Skill | `~/.claude/skills/<tên>/` | Chỉ khi việc đang làm khớp `description` | Quy trình chi tiết, template, script |
 
@@ -17,13 +17,11 @@ với description "áp dụng cho mọi việc" — skill không được thiế
 
 ## 1b. Cài đặt
 
-- Cài mới / cài lại từ đầu: `bash claude-setup-installer.sh`. Script ghi toàn
-  bộ thư mục vào `~/code/claude-setup` (bản cũ được đổi tên thành `.bak-<thời gian>`),
-  tạo symlink vào `~/.claude/`, rồi tự chạy thử `bootstrap.py`. CLAUDE.md và skill
-  cũ (kể cả skill v1 `khanh-project-architecture`) được chuyển vào
-  `~/.claude/backup-<thời gian>/`, nằm ngoài `skills/` nên Claude không nạp nữa.
-- Sửa skill: sửa trong `~/code/claude-setup` là có hiệu lực ngay (symlink).
-- Đưa `~/code/claude-setup` lên GitHub; máy mới chỉ cần clone + `./install.sh`.
+- Repo này là nguồn duy nhất. Máy mới: `git clone` rồi chạy `install.sh`
+  (macOS/Linux, tạo symlink) hoặc `install.ps1` (Windows, copy file). Xem `README.md`.
+- Sửa skill: sửa trong repo, commit, push; máy khác `git pull` (Windows chạy lại
+  `install.ps1`).
+- Không chạy lại `claude-setup-installer.sh` cũ: nó ghi đè bằng bản cũ.
 
 ## 2. Giải phẫu một skill
 
@@ -70,7 +68,7 @@ project-bootstrap/
 | Prompt thử | Kỳ vọng |
 |---|---|
 | "audit this repo" | mở project-bootstrap, chạy `bootstrap.py --dry-run` |
-| "commit my changes" | mở git-defaults, đề xuất chia commit trước khi commit |
+| "commit my changes" (repo không có luật git riêng) | mở git-defaults, đề xuất chia commit trước khi commit |
 | "should OCR be a separate service?" | mở architecture-evolution, hỏi bằng chứng/metric |
 | "explain this regex" | KHÔNG mở skill nào |
 
@@ -114,9 +112,9 @@ nếu nó **làm Claude hành xử khác đi** so với mặc định.
 | Bản nhỏ nhất chạy được trước | Giữ | Hợp với speedrun dự án |
 | Hiểu vì sao code được viết vậy trước khi sửa | Giữ | Đúng vấn đề bạn gặp ở dự án công ty lớn, thiếu design |
 | Boy Scout rule | Giữ, có giới hạn | Dọn nhỏ ở commit riêng; refactor lớn phải đề xuất trước |
-| KISS, debug có hệ thống, root cause, ownership 2 năm | Bỏ khỏi CLAUDE.md | Claude đã làm mặc định → chỉ tốn token |
+| KISS, debug có hệ thống, root cause, ownership 2 năm | Giữ, mỗi ý một dòng | Muốn mọi máy, mọi model làm giống nhau |
 | Git Flow (`develop`, `release/*`) | Không theo mặc định | Bạn làm solo → trunk-based; repo nào dùng Git Flow sẵn thì theo repo |
-| Code review là học hỏi | Rút gọn trong `git-defaults` | Làm solo nên chỉ giữ phần tự review |
+| Code review là học hỏi | `git-defaults` + một dòng trong CLAUDE.md | Làm solo nên tự review là chính |
 
 Phần mới, không có trong henry nhưng quan trọng nhất với bạn: **"Make me
 understand"** và chế độ `learn` / `ship` theo từng repo. Lý do: rủi ro lớn
