@@ -1,5 +1,5 @@
 ---
-name: git-workflow
+name: git-defaults
 description: Khanh's git rules — Conventional Commits with module scopes, splitting changes into logical commits, branch naming, PR descriptions, versioning and changelogs, commit-lint setup. Use whenever committing, writing a commit message or PR description, naming a branch, cleaning up history before a PR, tagging a release, or setting up commit linting.
 ---
 

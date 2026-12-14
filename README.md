@@ -8,7 +8,7 @@ same form (docs, commit rules, CI) and the same way of making decisions.
 |---|---|---|
 | `global/CLAUDE.md` | always, every repo | mindset and non-negotiables |
 | `skills/project-bootstrap` | on demand | standard repo form + layouts for web fullstack, microservices, Python/ML; `bootstrap.py` scaffolds or audits a repo |
-| `skills/git-workflow` | on demand | Conventional Commits, branching, PRs, versioning, lint setup |
+| `skills/git-defaults` | on demand | Conventional Commits, branching, PRs, versioning, lint setup |
 | `skills/architecture-evolution` | on demand | when to modularise / extract services, migration playbook, ADRs |
 | `<repo>/CLAUDE.md` | always, in that repo | repo-specific commands and domain rules (created from the template) |
 
@@ -32,7 +32,7 @@ On another machine with this repo already cloned, only re-link:
 
 - New repo: *"bootstrap this as a python project"*
 - Existing repo: *"audit this repo against project-bootstrap"*
-- *"commit these changes"* → git-workflow
+- *"commit these changes"* → git-defaults
 - *"should extraction be its own service?"* → architecture-evolution
 
 Direct script use:

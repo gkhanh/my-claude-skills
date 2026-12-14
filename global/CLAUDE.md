@@ -38,5 +38,5 @@ explain in an interview. Help me understand, not only finish.
 
 ## Skills
 `project-bootstrap` (new repo, where code goes, repo audit) ·
-`git-workflow` (commits, branches, PRs) ·
+`git-defaults` (commits, branches, PRs) ·
 `architecture-evolution` (splitting modules/services, ADRs)

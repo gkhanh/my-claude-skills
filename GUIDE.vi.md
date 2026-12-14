@@ -46,7 +46,7 @@ project-bootstrap/
 
 - Mỗi skill một việc → description rõ → kích hoạt đúng lúc. Một skill
   "mọi thứ về project" sẽ hoặc không bao giờ kích hoạt, hoặc kích hoạt lung tung.
-- Claude có thể nạp nhiều skill cùng lúc (bootstrap gọi tới git-workflow,
+- Claude có thể nạp nhiều skill cùng lúc (bootstrap gọi tới git-defaults,
   architecture-evolution) → mỗi skill nhỏ, ghép lại được.
 - Bạn sửa luật commit mà không đụng tới luật kiến trúc.
 
@@ -62,7 +62,7 @@ project-bootstrap/
 4. **Việc tất định → script.** Copy template, kiểm tra commit, tìm file lớn:
    script làm đúng 100%, AI làm thì lúc đúng lúc sai.
 5. **Bảng và checklist hơn đoạn văn.** Dễ quét, khó hiểu sai.
-6. **Ví dụ thật.** `git-workflow/references/examples.md` dùng commit thật từ
+6. **Ví dụ thật.** `git-defaults/references/examples.md` dùng commit thật từ
    repo của bạn — hiệu quả hơn 10 dòng mô tả.
 
 ## 5. Kiểm tra skill có hoạt động không
@@ -70,7 +70,7 @@ project-bootstrap/
 | Prompt thử | Kỳ vọng |
 |---|---|
 | "audit this repo" | mở project-bootstrap, chạy `bootstrap.py --dry-run` |
-| "commit my changes" | mở git-workflow, đề xuất chia commit trước khi commit |
+| "commit my changes" | mở git-defaults, đề xuất chia commit trước khi commit |
 | "should OCR be a separate service?" | mở architecture-evolution, hỏi bằng chứng/metric |
 | "explain this regex" | KHÔNG mở skill nào |
 
@@ -86,7 +86,7 @@ Nếu mở khi không cần → thu hẹp description.
 - Thấy một quy trình lặp lại ≥ 3 lần → skill mới. Ứng viên tiếp theo:
   `api-design` (REST conventions, error format, pagination, idempotency key),
   `testing-strategy`, `incident-runbook`, `llm-feature` (prompt versioning, eval).
-- Repo này là dotfiles của bạn: commit mọi thay đổi theo chính `git-workflow`.
+- Repo này là dotfiles của bạn: commit mọi thay đổi theo chính `git-defaults`.
   Public nó lên GitHub — đây là portfolio cho thấy bạn nghĩ như senior.
 
 ## 7. Liên hệ với mục tiêu senior
@@ -97,7 +97,7 @@ Nếu mở khi không cần → thu hẹp description.
 | Biết khi nào KHÔNG làm (không over-engineer) | signals "move down", "cheaper fixes" |
 | Thiết kế ranh giới module/service | layouts, migration playbook |
 | Đặt chuẩn cho team | chính bộ skill + form repo + CI gate |
-| Lịch sử thay đổi đọc được | git-workflow |
+| Lịch sử thay đổi đọc được | git-defaults |
 
 Bài tập: tự viết skill thứ 4 `api-design` theo đúng mục 2–4, rồi nhờ Claude
 review với tiêu chí ở mục 4.
@@ -116,7 +116,7 @@ nếu nó **làm Claude hành xử khác đi** so với mặc định.
 | Boy Scout rule | Giữ, có giới hạn | Dọn nhỏ ở commit riêng; refactor lớn phải đề xuất trước |
 | KISS, debug có hệ thống, root cause, ownership 2 năm | Bỏ khỏi CLAUDE.md | Claude đã làm mặc định → chỉ tốn token |
 | Git Flow (`develop`, `release/*`) | Không theo mặc định | Bạn làm solo → trunk-based; repo nào dùng Git Flow sẵn thì theo repo |
-| Code review là học hỏi | Rút gọn trong `git-workflow` | Làm solo nên chỉ giữ phần tự review |
+| Code review là học hỏi | Rút gọn trong `git-defaults` | Làm solo nên chỉ giữ phần tự review |
 
 Phần mới, không có trong henry nhưng quan trọng nhất với bạn: **"Make me
 understand"** và chế độ `learn` / `ship` theo từng repo. Lý do: rủi ro lớn
