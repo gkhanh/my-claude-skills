@@ -5,57 +5,74 @@ description: Khanh's default git rules, for repos without their own — Conventi
 
 # Git Defaults
 
-**Check the repo first.** If its `CLAUDE.md` or `.claude/skills/` sets git rules,
-follow those wherever they differ from this file.
+**Check the repo first.** If its `CLAUDE.md` or `.claude/skills/` sets git
+rules (branches, commit cadence, message format), follow those wherever they
+differ from this file.
+
+Goal: anyone (including me in 6 months, or an interviewer) can read `git log`
+and understand what changed and why, and tools can build the changelog.
 
 ## Commit message
 
 ```
 <type>(<scope>)<!>: <imperative summary, lower case, no period>
 
-<body: why — the problem, the reason for this approach, rejected alternative>
+<body: WHY — the problem, the reason for this approach, rejected alternative>
 
 <footer: BREAKING CHANGE: ...  |  Refs: #12>
 ```
 
 - The whole first line is 72 characters or fewer.
 - Types: `feat` `fix` `refactor` `perf` `test` `docs` `style` `build` `ci` `chore` `revert`.
-- Scope is a module or feature name from the repo; omit it for repo-wide changes.
-- `!` plus a `BREAKING CHANGE:` footer when an API, event or config changes incompatibly.
-- Body required when the why is not obvious.
-- No AI attribution and no `Co-authored-by` for AI tools.
-
-| Instead of | Write |
-|---|---|
-| `update README` | `docs: add local setup to readme` |
-| `add email otp when no auth app` | `feat(auth): send otp by email without authenticator app` |
-| one commit for a whole app | one commit per feature |
+- Scope = a module/service/feature name from the repo's `CLAUDE.md` scope list
+  (e.g. `payment`, `ledger`, `auth`, `extraction`, `frontend`, `ci`, `deps`).
+  Omit the scope when the change is truly repo-wide.
+- `!` + `BREAKING CHANGE:` footer when an API, event schema, CLI flag or
+  config key changes incompatibly.
+- Body is required when the "why" is not obvious from the summary.
+- No AI attribution, no `Co-authored-by` for AI tools.
 
 ## When asked to commit
 
-1. Read `git status` and `git diff`. Never stage with `-A` blindly; check for
-   secrets, `.env`, build output and data files.
-2. Group changes into logical units, one reason to change each, each passing tests.
-3. Show the list of commits first if there is more than one.
-4. Commit, then confirm with `git log --oneline`.
+1. `git status` and `git diff` (staged + unstaged). Never stage with `-A`
+   blindly: check for secrets, `.env`, build output, model/data files.
+2. Group the changes into logical units (one reason to change each). A unit
+   must build and pass tests on its own. If unrelated changes are mixed in
+   one file, stage hunks (`git add -p`) or tell the user.
+3. Write one message per unit; show the plan (list of commits) before
+   committing if there is more than one.
+4. Commit, then `git log --oneline -n <k>` to confirm.
 
-## Branches, PRs, review
+Good vs bad: see `references/examples.md`.
 
-- `main` is always deployable; every change goes through a branch and a PR.
-- Names: `feat/`, `fix/`, `hotfix/` (urgent production fix), `chore/`, `docs/`.
-- Branches live 2–3 days at most; rebase on `main` before the PR; delete after merge.
-- Add `develop` or `release/*` only when there is a real release train.
-- PR text: what and why, how it was tested.
-- Keep PRs under about 400 changed lines. Solo, re-read your diff before merging.
-- In review, separate "must fix" from `nit:` and give the why for each.
+## Branches and PRs
 
-## Versions
+- `main` is always deployable and never committed to directly — every change
+  goes through a branch + PR. Branches: `feat/<desc>`, `fix/<desc>`,
+  `hotfix/<desc>` (urgent production fix), `chore/<desc>`, `docs/<desc>`
+  (kebab-case, ≤ 5 words).
+- Branches live ≤ 2–3 days; rebase on `main` before opening the PR.
+- Solo / small team → trunk-based (`main` + short branches). Add `develop` or
+  `release/*` only when there is a real release train that needs it
+  (e.g. a company repo that already uses Git Flow — then follow the repo).
+- PR description = the repo's PR template: what + why, how tested, checklist.
+- Merge with squash (when the branch history is noisy) or rebase (when each
+  commit is already clean). Delete the branch after merge.
 
-- SemVer: MAJOR breaking, MINOR feature, PATCH fix; `0.x` while unstable.
-- Generate the changelog from commits (release-please or git-cliff).
+## Code review
 
-## Enforcing the rules
+- Keep PRs small (< ~400 changed lines). Solo: re-read your own diff on
+  GitHub the next day before merging, as if someone else wrote it.
+- When reviewing: separate "must fix" (bug, security, data loss) from `nit:`,
+  and give the why for each comment.
 
-A `commit-msg` hook locally (commitlint where the repo has Node, otherwise
-`pre-commit` with `conventional-pre-commit`, or a small shell hook), plus the same
-check in CI. Hooks can be skipped, so CI is the real gate.
+## Versioning
+
+- SemVer: MAJOR = breaking, MINOR = feat, PATCH = fix. `0.x` while unstable.
+- Monorepo with independent services: tags `<service>-vX.Y.Z`.
+- Changelog generated from commits (release-please or git-cliff), not by hand.
+
+## Setting up enforcement
+
+Local hook + CI check, details in `references/setup.md`. Local hooks can be
+skipped with `--no-verify`; CI is the real gate.

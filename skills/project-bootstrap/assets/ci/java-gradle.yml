@@ -1,0 +1,8 @@
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: {{DIR}} } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '{{JAVA_VERSION}}', cache: gradle }
+      - run: ./gradlew build --no-daemon

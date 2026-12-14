@@ -5,49 +5,50 @@ description: Decides when and how a codebase's structure should change as it gro
 
 # Architecture Evolution
 
-Structure follows **measured pressure**, not ambition. Each step toward more
-distribution adds cost: deploys, network failures, eventual consistency.
+Structure follows **measured pressure**, not ambition. Every step toward more
+distribution adds cost (deploys, network failures, eventual consistency,
+debugging across processes). Take a step only when a signal says the current
+structure costs more than that.
 
-## 1. Find the current stage (read the code, docs may be outdated)
+## 1. Locate the current stage
 
 | Stage | Shape |
 |---|---|
-| 0 Script | one file or flat folder |
-| 1 Layered app | one deployable, packaged by feature |
-| 2 Modular monolith | one deployable, enforced module boundaries, own tables |
-| 3 Services | separate deployables, own database each, async events |
+| 0 Script | one file / flat folder |
+| 1 Layered app | one deployable, package by feature |
+| 2 Modular monolith | one deployable, modules with enforced boundaries, own tables, in-process events |
+| 3 Services | separate deployables, own DB each, async events between them |
 
-## 2. Look for signals. No evidence, no move.
+Read the code (not only the docs) to decide the stage. Docs may be outdated.
 
-| Signal | Typical move |
-|---|---|
-| Unrelated features keep touching the same files (`git log --name-only`) | split into modules |
-| A module reads another module's tables or internals | add a public interface and enforce it |
-| One part needs very different scaling or runtime (queue lag, GPU) | extract that part, often just a worker |
-| Different release cadence, or a separate team | extract along that line |
-| A non-critical part takes down a critical one | extract behind an async boundary |
-| Card data, personal data or residency rules | extract with its own store and access policy |
+## 2. Check signals
 
-Merge back when two services always deploy together, or most requests need a
-synchronous chain across services.
+Use the table in `references/signals.md`. For each signal give the evidence
+(git log, metric, incident, team fact). No evidence → no move.
+Also check the "move down" signals: merging services back is a valid outcome.
 
-Try these first: index or query fix, cache, read replica, background job,
-partitioning, or modules inside the monolith.
-
-"Big companies do it" is not a reason. "I want to learn it" is valid if said openly.
+Not valid reasons: "big companies do it", "it might grow", "looks better".
+Valid but must be stated honestly: "learning goal" or "mirror a target
+company's stack" for a portfolio project.
 
 ## 3. Propose, then record
 
-1. Give 2–3 options including "do nothing yet", with what gets easier, what gets
-   harder and the effort. Recommend one and the signal that would change it.
-2. After the user decides, write the decision record in `docs/adr/` if the repo
-   has it, else `docs/decisions/NNNN-<title>.md`, with: Status, Date, Context
-   (with numbers), Options, Decision, Consequences, Revisit when.
+1. Present 2–3 options (including "do nothing yet") with trade-offs:
+   what gets easier, what gets harder, operating cost, effort.
+2. Recommend one, with the signal that would change the recommendation.
+3. After the user decides, write the decision record (in `docs/adr/` if the
+   repo has it, else `docs/decisions/NNNN-<title>.md`) using
+   `assets/adr-template.md`, and update `docs/architecture.md`.
 
-## 4. Extract in reversible steps, one per PR
+## 4. Execute in reversible steps
 
-1. Boundary in code, enforced in CI (ArchUnit for Java, import-linter for Python).
-2. Async contract: outbox table, idempotent consumers, versioned events.
-3. Split data: own schema, then own database; no cross-module joins.
-4. Split the deployable; shift traffic gradually with dashboards and a runbook.
-5. Delete the old path. Leaving both alive is the most common failure.
+Follow `references/migration-playbook.md`. Order is always:
+boundary in code → async contract → split data → split deployable → delete
+old path. One step per PR, each step deployable on its own.
+
+## 5. Scale problems that do not need a new architecture
+
+Measure first (p95 latency, DB CPU, slow query log, queue lag). Most load
+problems are solved by an index, a cache, a read replica, batching, or moving
+slow work to a background worker — see "Before restructuring" in
+`references/signals.md`.
