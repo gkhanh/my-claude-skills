@@ -48,9 +48,12 @@ commit-messages:
   steps:
     - uses: actions/checkout@v4
       with: { fetch-depth: 0 }
-    - run: |
-        pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .{1,72}$'
-        bad=$(git log --format=%s "origin/${{ github.base_ref }}..HEAD" | grep -vE "$pattern" | grep -v '^Merge' || true)
+    - env:
+        BASE_REF: ${{ github.base_ref }}
+      run: |
+        pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+$'
+        subjects=$(git log --format=%s "origin/$BASE_REF..HEAD" | grep -v '^Merge' || true)
+        bad=$( { echo "$subjects" | grep -vE "$pattern" || true; echo "$subjects" | awk 'length($0) > 72'; } | grep . || true)
         if [ -n "$bad" ]; then echo "$bad"; exit 1; fi
 ```
 
