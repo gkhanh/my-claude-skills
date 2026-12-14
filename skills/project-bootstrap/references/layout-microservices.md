@@ -1,7 +1,8 @@
 # Layout — microservices monorepo
 
-Example: Marketplace Payment & Billing (payment, payment-executor, wallet,
-ledger, reconciliation, payout, notification; Kafka; Postgres per service; K8s).
+Example: Marketplace Payment & Billing (payment, wallet, ledger,
+reconciliation, payout, notification; Kafka; Postgres per service; K8s). That
+repo keeps modules at its root as its `PLAN.md` says; do not move them.
 
 Before choosing this layout, check `architecture-evolution` skill: a modular
 monolith is the default. If microservices are chosen to learn or to mirror a

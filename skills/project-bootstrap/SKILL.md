@@ -37,26 +37,29 @@ Templates for all of these are in `assets/`.
    - Microservices (several deployables, broker, K8s): `references/layout-microservices.md`
    - Python tool / CLI / ML / AI app: `references/layout-python.md`
 3. Copy the form:
-   `python <skill-dir>/scripts/bootstrap.py <repo> --type <web|services|python> --name "<Project Name>"`
+   `python3 <skill-dir>/scripts/bootstrap.py <repo> --type <web|services|python> --name "<Project Name>"`
+   (on Windows use `py` instead of `python3`).
    The script never overwrites existing files; it reports what it created,
    what it skipped, and which `{{PLACEHOLDERS}}` remain.
 4. Fill every placeholder from what the user told you. If unknown, write
    `TBD — <question to answer>` instead of inventing content.
    For my own known projects, start from `references/my-projects.md`
    (domain rules, scopes, stack) instead of asking again.
-5. Write `docs/decisions/0001-*.md` recording the chosen layout and why
+5. Write the first decision record (`docs/decisions/0001-*.md`, or in
+   `docs/adr/` if the repo has it) recording the chosen layout and why
    (copy `assets/docs/decisions/0000-template.md`).
 6. Create the code skeleton from the layout reference. First commit:
    `chore: bootstrap project structure`.
 
 ## Mode B — existing repo (audit)
 
-1. Run `python <skill-dir>/scripts/bootstrap.py <repo> --type <t> --dry-run`
+1. Run `python3 <skill-dir>/scripts/bootstrap.py <repo> --type <t> --dry-run`
    to list which parts of the form are missing.
 2. Read the code before judging the layout. Report as a table:
    form item / status / proposed action. Separate **form gaps** (cheap, add
    now) from **layout changes** (need an ADR, do later in small PRs).
-3. Ask which mode the repo uses (`ship` or `learn`) and set `Mode:` in its `CLAUDE.md`.
+3. An audit changes nothing. If `CLAUDE.md` has no `Mode:`, ask which mode
+   (`ship` or `learn`) and add it only after the user agrees.
 4. Do not move or rename code without the user's go-ahead. Adding missing docs
    is fine; restructuring is a proposal.
 
@@ -70,3 +73,5 @@ Templates for all of these are in `assets/`.
   update them in the same PR as the code change.
 - If the repo already has a convention that conflicts with this skill, keep
   the repo's convention and note it in the audit.
+- A document that already does a form file's job counts (`.claude/CLAUDE.md`,
+  `docs/adr/`, an architecture section in `PLAN.md`); link it, do not copy it.

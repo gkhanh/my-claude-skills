@@ -1,9 +1,13 @@
 ---
 name: git-defaults
-description: Khanh's git rules — Conventional Commits with module scopes, splitting changes into logical commits, branch naming, PR descriptions, versioning and changelogs, commit-lint setup. Use whenever committing, writing a commit message or PR description, naming a branch, cleaning up history before a PR, tagging a release, or setting up commit linting.
+description: Khanh's default git rules, for repos without their own — Conventional Commits with module scopes, splitting changes into logical commits, branch naming, PR descriptions, versioning and changelogs, commit-lint setup. Use whenever committing, writing a commit message or PR description, naming a branch, cleaning up history before a PR, tagging a release, or setting up commit linting. A repo's own git skill or CLAUDE.md git rules replace these.
 ---
 
-# Git Workflow
+# Git Defaults
+
+**Check the repo first.** If its `CLAUDE.md` or `.claude/skills/` sets git
+rules (branches, commit cadence, message format), follow those wherever they
+differ from this file.
 
 Goal: anyone (including me in 6 months, or an interviewer) can read `git log`
 and understand what changed and why, and tools can build the changelog.
@@ -11,14 +15,15 @@ and understand what changed and why, and tools can build the changelog.
 ## Commit message
 
 ```
-<type>(<scope>)<!>: <imperative summary, lower case, no period, ≤ 72 chars>
+<type>(<scope>)<!>: <imperative summary, lower case, no period>
 
 <body: WHY — the problem, the reason for this approach, rejected alternative>
 
 <footer: BREAKING CHANGE: ...  |  Refs: #12>
 ```
 
-- Types: `feat` `fix` `refactor` `perf` `test` `docs` `build` `ci` `chore` `revert`.
+- The whole first line is 72 characters or fewer.
+- Types: `feat` `fix` `refactor` `perf` `test` `docs` `style` `build` `ci` `chore` `revert`.
 - Scope = a module/service/feature name from the repo's `CLAUDE.md` scope list
   (e.g. `payment`, `ledger`, `auth`, `extraction`, `frontend`, `ci`, `deps`).
   Omit the scope when the change is truly repo-wide.

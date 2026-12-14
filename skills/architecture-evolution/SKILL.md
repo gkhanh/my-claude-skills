@@ -36,7 +36,8 @@ company's stack" for a portfolio project.
 1. Present 2–3 options (including "do nothing yet") with trade-offs:
    what gets easier, what gets harder, operating cost, effort.
 2. Recommend one, with the signal that would change the recommendation.
-3. After the user decides, write `docs/decisions/NNNN-<title>.md` using
+3. After the user decides, write the decision record (in `docs/adr/` if the
+   repo has it, else `docs/decisions/NNNN-<title>.md`) using
    `assets/adr-template.md`, and update `docs/architecture.md`.
 
 ## 4. Execute in reversible steps

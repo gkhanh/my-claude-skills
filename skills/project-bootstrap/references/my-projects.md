@@ -3,29 +3,24 @@
 Copy the matching block into that repo's `CLAUDE.md` (Domain rules /
 Conventions / scopes). These rules belong to one repo only — never to the
 global CLAUDE.md.
+The repo's own files win: this is a summary and can be out of date.
 
 ## Marketplace Payment & Billing — microservices, Java
 
-- Stack: Java 21, Spring Boot 3, Kafka, PostgreSQL (one DB per service) +
-  Flyway, Keycloak (OIDC), Angular, JUnit 5 + Testcontainers, Docker,
-  Kubernetes (kind locally) + Helm, GitHub Actions, Prometheus/Grafana/OpenTelemetry.
-- Services / commit scopes: `payment`, `executor`, `wallet`, `ledger`,
-  `recon`, `payout`, `notification`, `events`, `frontend`, `infra`, `ci`, `deps`.
+- Stack: Java 21, Spring Boot 4.1, Maven, Kafka, PostgreSQL (one DB per
+  service) + Flyway, Keycloak, Stripe (test mode), Angular, JUnit 5 +
+  Testcontainers, Docker Compose, kind + Helm, GitHub Actions.
+- Commit rules and scopes: the repo's `git-commit-rules` skill.
 - Domain rules:
-  - Money in VND as `long` (no minor unit). Never `double`/`float`.
-  - Platform fee 5 % per payment order, rounded down; implemented in one
-    domain class (e.g. `PlatformFeePolicy`) and unit-tested.
-  - One payment order per seller in a cart.
-  - Every PSP call, webhook and Kafka consumer is idempotent (idempotency key
-    / processed-event table). State change + event via outbox.
-  - Ledger is double-entry: every transaction's debits = credits, append-only.
-  - Seller/user identity comes from the JWT (Keycloak roles → Spring
-    authorities), never from request bodies or path params.
-  - Refunds full/partial ≤ 30 days; payouts weekly, available balance
-    ≥ 100.000 ₫, funds held 7 days.
-- Architecture: stage 3 on purpose (learning + bank-style stack) — ADR-0001
-  must say a real 1-person product would start as a modular monolith.
-- Mode: `learn` for system design pieces, `ship` for boilerplate.
+  - Money in VND as `long`. Never `double`, `float` or `BigDecimal`.
+  - Platform fee 5 % per payment order, rounded down, only via `common` `Money`.
+  - One payment order per seller in a checkout.
+  - Every Stripe call, webhook and Kafka consumer is idempotent; state change +
+    event via outbox. Ledger is double-entry and append-only.
+  - Ownership comes from the JWT `sub`, never from ids sent by the client.
+  - Refunds within 30 days; weekly payouts from 100,000 ₫; funds held 7 days.
+- Architecture: separate services on purpose (learning + bank-style stack).
+- Mode: `ship`, explaining each step.
 
 ## Loan Origination & Document Intelligence — Python + React + AWS
 
@@ -46,12 +41,17 @@ global CLAUDE.md.
 - Architecture: stage 2 modular monolith; first extraction candidate is the
   extraction worker.
 
-## finance-expense-tracker — web fullstack
+## NeoBank (repo `finance-expense-tracker`) — personal banking, Java
 
-- Stack: Spring Boot + MongoDB + Angular, Docker Compose, deployed on a VM.
-- Scopes: `auth`, `expense`, `revenue`, `report`, `frontend`, `infra`, `ci`, `deps`.
-- Known gaps (from audit): no backend tests, package `com.example`,
-  non-conventional commit history (leave history, fix going forward).
+- Stack: Java 25, Spring Boot 4, Gradle, PostgreSQL + Flyway, Kafka, Redis,
+  Angular, JUnit 5 + Testcontainers, Docker Compose.
+- Commit rules, branches and scopes: the repo's `git-workflow` skill.
+- Domain rules:
+  - Money is `long` minor units plus a currency code, only through
+    `libs/common-money`.
+  - Ledger is append-only and every journal entry sums to 0.
+  - Balances never go negative; every write API takes an idempotency key.
+- Mode: `ship`, explaining each step.
 
 ## mbfs-dataset-crawler — Python tool / ML
 

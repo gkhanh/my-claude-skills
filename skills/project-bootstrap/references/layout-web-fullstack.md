@@ -1,13 +1,13 @@
 # Layout — web fullstack (one backend + one frontend)
 
-Examples: finance-expense-tracker (Spring Boot + MongoDB + Angular),
-Loan Origination (FastAPI + React — see also `layout-python.md` for the backend).
+Example: Loan Origination (FastAPI + React; the backend follows the Python
+layout).
 
 ## Repo
 
 ```
 <repo>/
-├── backend/                 # or the existing name (e.g. finance_tracker/) — don't rename just for style
+├── backend/                 # or the existing name — don't rename just for style
 ├── frontend/
 ├── docker-compose.yml       # DB + backend + frontend for local run
 ├── .env.example

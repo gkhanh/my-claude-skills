@@ -36,5 +36,6 @@
   bank-style stack). ADR must say a real 1-person product would start at 2.
 - Loan Origination — stage 2 (API + worker from one codebase). First
   extraction candidate: the extraction worker (different scaling and cost).
-- finance-expense-tracker — stage 1 is right for its size.
+- NeoBank (repo `finance-expense-tracker`) — stage 2 core (modular monolith for
+  everything that moves money) plus separate identity and notification services.
 - mbfs-dataset-crawler — stage 1 CLI pipeline; no service split needed.
